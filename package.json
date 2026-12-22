@@ -5,7 +5,7 @@
   "type": "module",
   "engines": { "node": ">=20" },
   "bin": { "architura": "bin/architura.mjs" },
-  "exports": { ".": "./lib/server.mjs", "./client": "./client/index.mjs", "./auto": "./client/auto.mjs" },
-  "files": ["bin", "client", "examples", "lib", "public"],
+  "exports": { ".": "./lib/server.mjs", "./client": "./client/index.mjs", "./auto": "./client/auto.mjs", "./format": "./lib/format.mjs", "./schema": "./schema/step.v1.schema.json" },
+  "files": ["bin", "client", "examples", "lib", "public", "schema", "docs/adapter.md", "FORMAT.md"],
   "scripts": { "start": "node bin/architura.mjs", "demo": "node bin/architura.mjs demo", "test": "node --test" }
 }

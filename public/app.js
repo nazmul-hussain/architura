@@ -384,8 +384,8 @@ async function saveLook(look) {
 }
 function editBlock(id) {
   view.block = id;
-  const [, , , , name, role] = NODES[id] ?? [], kind = info.kinds?.[id];
-  const goal = info.custom?.targets?.[id] ?? info.targets?.[kind] ?? info.targets?.[id] ?? info.targets?.default ?? { good: 200, bad: 1500 };
+  const [, , , , name, role] = NODES[id] ?? [];
+  const goal = info.custom?.targets?.[id] ?? info.limits?.[id] ?? info.targets?.[id] ?? info.targets?.default ?? { good: 200, bad: 1500 };
   const f = $("lookform");
   f.hidden = false;
   Object.assign(f.elements.name, { value: name ?? id }); f.elements.role.value = role ?? "";

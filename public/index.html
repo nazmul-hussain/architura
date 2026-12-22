@@ -27,7 +27,8 @@
     <div id="mapwrap"><svg id="map" role="img" aria-label="Architecture with the selected request moving through it"></svg></div>
     <div id="hello" hidden>
       <h3>Connect a system</h3>
-      <p>Read the logs of a Docker Compose project, and the map draws itself:</p><pre>npx architura --project my-stack</pre>
+      <p>In the folder of your system. It finds what can be read, learns unknown log formats and writes the config:</p><pre>npx architura connect</pre>
+      <p>Or name a Docker Compose project, and the map draws itself:</p><pre>npx architura --project my-stack</pre>
       <p>Follow any program that prints logs:</p><pre>npx architura --run "kubectl logs -f deploy/shop"</pre>
       <p>No logs at all? Put a proxy in front of the app, then open port 8080:</p><pre>npx architura --proxy 8080=http://localhost:3000</pre>
       <p>Or send OpenTelemetry here, with no code change:</p><pre>OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4780</pre>
