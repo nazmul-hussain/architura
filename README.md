@@ -4,10 +4,11 @@ A live, animated view of any system's architecture. Requests move from block to 
 glows green when it is within its limits, amber when it is slow, red when it is too slow or
 failed. You need no architecture document: the map is drawn from what the system logs or sends.
 
-![A request that creates a virtual machine, on the map of an OpenStack cloud](docs/openstack.png)
+[![Architura replaying three things from the logs of an OpenStack cloud: a slow request, a refused one, and the health of every block](docs/demo.gif)](docs/openstack.png)
 
-*Real logs of an OpenStack cloud. Creating a VM took 21 seconds: 13.4 to make its disk and start it, then 5.8 waiting for
-the network. No line of the log says that; the map does.*
+*Real logs of an OpenStack cloud, replayed. First, creating a VM: 21.6 seconds, of which 12.8 went into making its disk and
+starting it and 7.1 into waiting for the network. Then a message that Nova refused, slowed down ten times. Last, the health of every
+block with suggestions. No single line of the log says any of this. Click for a still picture; [try it yourself](#see-it-first).*
 
 ## How to use it
 
@@ -54,7 +55,7 @@ itself sends nothing anywhere.
 
     npx github:nazmul-hussain/architura demo openstack      # then open http://localhost:4780
 
-This replays the logs in the picture as if the cloud ran now. Nova, the part of OpenStack that runs virtual machines, writes a format of its own, and
+This replays the logs in the animation as if the cloud ran now. Nova, the part of OpenStack that runs virtual machines, writes a format of its own, and
 [its adapter](examples/openstack/architura.config.mjs) is what the prompt above makes for your system. "Failed" shows a real
 fault in these logs: half of Neutron's messages come after the VM is gone, and are refused.
 
