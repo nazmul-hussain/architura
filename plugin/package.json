@@ -1,0 +1,11 @@
+{
+  "name": "architura",
+  "version": "0.1.0",
+  "description": "A live, animated view of any system's architecture, drawn from its logs, traces or traffic.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "architura": "bin/architura.mjs" },
+  "exports": { ".": "./lib/server.mjs", "./client": "./client/index.mjs", "./auto": "./client/auto.mjs" },
+  "files": ["bin", "client", "examples", "lib", "public"],
+  "scripts": { "start": "node bin/architura.mjs", "demo": "node bin/architura.mjs demo", "test": "node --test" }
+}
